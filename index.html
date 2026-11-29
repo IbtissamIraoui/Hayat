@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hayat — حياة | Suivi de santé pour astronautes</title>
+<meta name="description" content="Hayat : un tableau de bord de santé pour astronautes en mission lointaine. Cœur, os et muscles, sommeil, mental et vue, avec un lien guidé vers la Terre pendant le délai de réponse. Données fictives, projet pédagogique.">
+<meta name="theme-color" content="#0a0f1e">
+<meta property="og:title" content="Hayat — Suivi de santé pour astronautes">
+<meta property="og:description" content="Quand la Terre est loin, la vie reste surveillée : corps 3D, tendances et guidage pendant l'attente de la réponse.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230a0f1e'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23ff7a45' stroke-width='2.4'/%3E%3Ccircle cx='23' cy='11' r='3' fill='%23f2c98a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Scène 3D plein écran + pastilles cliquables -->
+<div id="view"></div>
+<div id="pins"></div>
+<div id="hint">Glisser pour tourner · Molette pour zoomer · Cliquez une pastille</div>
+
+<h1 class="title"><span class="ar" lang="ar" dir="rtl">حياة</span><span class="lat">Hayat</span><small>La vie, même loin de la Terre</small></h1>
+
+<header id="top">
+  <nav class="modes" aria-label="Sections">
+    <button class="mode-btn active" data-tab="body"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><path d="M12 8v7M7 11h10M9 22l3-7 3 7"/></svg>Corps</button>
+    <button class="mode-btn" data-tab="log"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>Relevé</button>
+    <button class="mode-btn" data-tab="trends"><svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 3 8-9"/></svg>Tendances</button>
+    <button class="mode-btn" data-tab="earth"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16"/></svg>Terre</button>
+    <button class="mode-btn" data-tab="mission"><svg viewBox="0 0 24 24"><path d="M12 3c3 3 4 7 3 12l-3 3-3-3c-1-5 0-9 3-12zM9 18l-3 3M15 18l3 3"/></svg>Mission</button>
+  </nav>
+  <div class="utils">
+    <button class="util-btn active" id="btnXray"><svg viewBox="0 0 24 24"><path d="M12 3v18M7 7h10M8 11h8M9 15h6"/></svg>Rayons X</button>
+    <button class="util-btn active" id="btnCard"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Carte</button>
+  </div>
+</header>
+
+<section id="card" aria-live="polite">
+  <button class="close" id="cardClose" aria-label="Fermer">×</button>
+  <div id="cardBody"></div>
+</section>
+
+<div id="toasts" role="status"></div>
+
+<footer id="dock">
+  <div class="clock"><b id="dayLabel">Jour 90</b><small>sur 180</small></div>
+  <button class="round" id="play" aria-label="Lecture">▶</button>
+  <div class="daybox"><input id="day" type="range" min="1" max="180" value="90" aria-label="Jour de la mission"></div>
+  <div class="vsep"></div>
+  <div class="scnbox"><small>Scénario</small><select id="scn" aria-label="Scénario"></select></div>
+  <button class="linkchip l0" id="linkChip">Liaison OK</button>
+  <div class="index l0" id="idxBox"><small>Indice Hayat</small><b id="idx">--</b></div>
+</footer>
+
+<p id="credit">Projet pédagogique · données fictives · ne remplace pas un avis médical</p>
+
+<div id="nogl" hidden>
+  <div>
+    <h2>Impossible d'afficher la 3D</h2>
+    <p>Hayat a besoin de WebGL et de la bibliothèque Three.js (chargée en ligne). Vérifiez votre connexion, activez l'accélération matérielle, ou essayez un autre navigateur.</p>
+  </div>
+</div>
+<noscript><div id="nogl"><div><h2>JavaScript requis</h2><p>Hayat est une application interactive : activez JavaScript pour l'utiliser.</p></div></div></noscript>
+
+<script>
+// Charge Three.js puis les scripts dans l'ordre ; message clair si WebGL ou le CDN sont indisponibles.
+(function(){
+  var fail = function(){ document.getElementById('nogl').hidden = false; };
+  var ok = false;
+  try { var c = document.createElement('canvas'); ok = !!(c.getContext('webgl') || c.getContext('experimental-webgl')); } catch(e){}
+  if(!ok) return fail();
+  ['https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js','https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js','https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js','js/data.js','js/body3d.js','js/charts.js','js/earth.js','js/ui.js'].forEach(function(src, i){
+    var s = document.createElement('script'); s.src = src; s.async = false; if(i === 0) s.onerror = fail; document.body.appendChild(s);
+  });
+})();
+</script>
+</body>
+</html>
