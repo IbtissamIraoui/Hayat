@@ -47,6 +47,13 @@ Puis ouvrir http://localhost:8000.
 
 Liens directs : `index.html#scenario=sleep&day=78&tab=earth&sys=sleep` (paramètres `scenario`, `day`, `tab`, `sys`, `xray=0`, `notes=0`, `fresh=1`).
 
+## Mode démo (vidéo de présentation)
+
+Ouvrez `http://localhost:8000/#demo=1&fresh=1` : une visite guidée automatique d'environ 55 secondes
+présente le corps 3D, la combinaison NASA en rayons X, la frise de mission, les tendances, un relevé
+et un échange complet avec la Terre, avec des sous-titres. Idéal pour enregistrer une vidéo
+(par exemple avec l'outil Capture d'écran de Windows, `Win + Maj + R`).
+
 ## Structure
 
 ```
@@ -57,6 +64,7 @@ js/body3d.js    astronaute 3D, organes, pastilles, animation (Three.js)
 js/charts.js    courbes de tendance (canvas 2D)
 js/earth.js     Lien avec la Terre (message, compte à rebours, guidage, escalade, liaison coupée)
 js/ui.js        onglets, relevés, mission, alertes, liens directs
+js/demo.js      mode démo : visite guidée automatique avec sous-titres (#demo=1)
 models/         Astronaut.glb (combinaison spatiale, NASA 3D Resources)
 ```
 

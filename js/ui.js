@@ -130,7 +130,7 @@ function setDay(d){
   }
   save(); renderAll();
 }
-function setScenario(k){ state.scenario = k; baseSeries = generateMission(k); state.overrides = {}; invalidate(); save(); renderAll(); }
+function setScenario(k){ state.scenario = k; $('scn').value = k; baseSeries = generateMission(k); state.overrides = {}; invalidate(); save(); renderAll(); }
 function play(on){
   state.playing = on; clearInterval(playTimer);
   if(on){ if(state.day >= MISSION_DAYS) setDay(1); playTimer = setInterval(() => { if(state.day >= MISSION_DAYS){ play(false); return; } setDay(state.day + 1); }, 140); }
