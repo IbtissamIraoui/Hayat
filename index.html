@@ -71,7 +71,7 @@
   var ok = false;
   try { var c = document.createElement('canvas'); ok = !!(c.getContext('webgl') || c.getContext('experimental-webgl')); } catch(e){}
   if(!ok) return fail();
-  ['https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js','https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js','https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js','js/data.js','js/body3d.js','js/charts.js','js/earth.js','js/ui.js'].forEach(function(src, i){
+  ['https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js','https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js','https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js','js/data.js','js/body3d.js','js/charts.js','js/earth.js','js/ui.js','js/demo.js'].forEach(function(src, i){
     var s = document.createElement('script'); s.src = src; s.async = false; if(i === 0) s.onerror = fail; document.body.appendChild(s);
   });
 })();
